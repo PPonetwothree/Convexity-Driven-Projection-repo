@@ -1,0 +1,7 @@
+Benchmark,n,knn,Components,Largest-component fraction,p_hat_tau,trace_S,eigengap_q2,relative_gap,D_sub
+Annulus,5000,19,1,1.000,0.0294,0.0070,0.00228,0.898,0.0063
+U-shaped domain,5000,19,1,1.000,0.0626,0.0169,0.00498,0.879,0.0105
+Two-room layout,5000,19,1,1.000,0.0417,0.0107,0.00342,0.894,0.0062
+Punctured Swiss roll,5000,19,1,1.000,0.0480,0.0121,0.00008,0.029,0.3843
+Torus,5000,19,1,1.000,0.0116,0.0021,0.00015,0.253,0.0578
+Warehouse layout,5000,19,1,1.000,0.0411,0.0105,0.00327,0.889,0.0079

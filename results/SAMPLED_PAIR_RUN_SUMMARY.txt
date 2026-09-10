@@ -1,0 +1,47 @@
+CDP sampled-pair fidelity experiment
+====================================
+
+Protocol
+- Benchmarks: annulus, U-shaped domain, two-room layout, punctured Swiss roll, torus, warehouse layout
+- Benchmark seeds: 42, 0, 1, 2, 3, 4, 5, 6, 7, 8
+- n = 1000
+- d_amb = 10
+- q = 2
+- k = 15
+- tau = 0.10
+- M = 1000, 2500, 5000, 10000, 25000, 50000, 100000
+- 20 independent candidate-pair sampling replicates per benchmark-seed-M
+- Candidate pairs sampled uniformly with replacement from all n(n-1)/2 unordered pairs
+
+Run validation
+- Raw records: 8400 (6 benchmarks x 10 seeds x 7 M values x 20 replicates)
+- Replicate-mean records: 420
+- Davis-Kahan eligible records: 5322
+- Davis-Kahan numerical violations among eligible records: 0
+
+Descriptive log-log slope of median absolute operator error versus M
+- Overall: -0.508687
+- Annulus: -0.495844
+- U-shaped domain: -0.509861
+- Two-room layout: -0.508187
+- Punctured Swiss roll: -0.498005
+- Torus: -0.469955
+- Warehouse layout: -0.505996
+
+Overall median fidelity
+M=1000
+- absolute operator error: 0.0007722464
+- relative operator error: 0.420619
+- subspace error: 0.231587
+- Davis-Kahan eligibility rate: 0.428333
+
+M=100000
+- absolute operator error: 0.0000735822
+- relative operator error: 0.041115
+- subspace error: 0.022211
+- Davis-Kahan eligibility rate: 0.701667
+
+The overall operator-error slope is close to -1/2, consistent with the leading M^{-1/2} scale in the conditional concentration result.
+
+Runtime interpretation
+The recorded runtime is conditional sampled-pair operator runtime: candidate-pair sampling, sampled operator construction, and eigendecomposition with the observed graph held fixed. Graph construction and exact shortest-path computation are not included.

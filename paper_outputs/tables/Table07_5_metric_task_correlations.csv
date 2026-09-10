@@ -1,0 +1,13 @@
+predictor,task,n_benchmarks,n_obs,Pearson r [CI],Spearman rho [CI]
+Shortcut rate,Route-cost error,6,480,"0.200 [-0.101, 0.478]","0.173 [-0.255, 0.465]"
+Shortcut rate,Reachability AUC,6,480,"-0.174 [-0.415, 0.077]","-0.236 [-0.497, 0.076]"
+Shortcut rate,Clustering fidelity,6,480,"-0.171 [-0.450, 0.188]","-0.235 [-0.394, -0.012]"
+Detour error,Route-cost error,6,480,"0.236 [-0.053, 0.466]","0.308 [-0.093, 0.612]"
+Detour error,Reachability AUC,6,480,"-0.213 [-0.405, 0.021]","-0.400 [-0.704, -0.031]"
+Detour error,Clustering fidelity,6,480,"-0.216 [-0.427, 0.005]","-0.221 [-0.467, 0.039]"
+Graph stress,Route-cost error,6,480,"0.886 [0.803, 0.949]","0.882 [0.734, 0.955]"
+Graph stress,Reachability AUC,6,480,"-0.671 [-0.867, -0.435]","-0.756 [-0.932, -0.544]"
+Graph stress,Clustering fidelity,6,480,"-0.202 [-0.577, 0.183]","-0.168 [-0.497, 0.245]"
+Trustworthiness,Route-cost error,6,480,"-0.636 [-0.774, -0.461]","-0.575 [-0.759, -0.434]"
+Trustworthiness,Reachability AUC,6,480,"0.841 [0.755, 0.899]","0.589 [0.500, 0.795]"
+Trustworthiness,Clustering fidelity,6,480,"0.382 [0.212, 0.587]","0.310 [0.155, 0.547]"

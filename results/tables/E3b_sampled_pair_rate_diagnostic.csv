@@ -1,0 +1,8 @@
+scope,benchmark,loglog_slope_E_op
+overall,ALL,-0.5086870887539121
+benchmark,annulus,-0.4958439731752876
+benchmark,u_shaped_domain,-0.5098605392163896
+benchmark,two_room_layout,-0.5081867025922546
+benchmark,punctured_swiss_roll,-0.49800455275772426
+benchmark,torus,-0.4699545077970986
+benchmark,warehouse_layout,-0.5059962651845801

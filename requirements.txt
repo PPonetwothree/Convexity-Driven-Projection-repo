@@ -1,0 +1,10 @@
+# Core dependencies. The original full runs used Python 3.12.4.
+# NumPy 2.2.6 is the recorded numerical-library version from the full-run environment.
+numpy==2.2.6
+scipy
+pandas
+scikit-learn
+matplotlib
+joblib
+umap-learn
+jinja2
