@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using this reproducibility release."
+type: software
+title: "CDP: Population Subspace Recovery and Scalable Approximation for Convexity-Driven Projection"
+authors:
+  - family-names: Sanyal
+    given-names: Suman
+  - family-names: Afonso
+    given-names: Adlino Vital
+version: "2026.11.09"
+date-released: "2026-11-09"
+abstract: "Source code, frozen protocols, and experiment scripts for the CDP statistical recovery study."
+keywords:
+  - dimensionality reduction
+  - subspace recovery
+  - graph distances
+  - reproducibility
+preferred-citation:
+  type: unpublished
+  title: "Population Subspace Recovery and Scalable Approximation for Convexity-Driven Projection"
+  authors:
+    - family-names: Sanyal
+      given-names: Suman
+    - family-names: Afonso
+      given-names: Adlino Vital
+  year: 2026
+

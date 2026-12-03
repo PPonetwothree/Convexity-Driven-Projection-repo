@@ -1,8 +1,41 @@
-__pycache__/
-*.py[cod]
-*.pyo
-.DS_Store
-Thumbs.db
+# Generated experimental data and results
+/data/
+/outputs/
+/results/
+/plots/
+/paper_outputs/
+/manuscript/
+
+**/outputs/
+**/outputs_quick/
+
+# Previous experimental backups
+/outputs_before_final_run/
+/results_before_final_run/
+/plots_before_final_run/
+
+# Exploratory diagnostic scripts
+/check_umap.py
+/profile_cdp_runtime.py
+/test_landmark_preallocation.py
+
+# Python environments and caches
 .venv/
 venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporary files and archives
+*.log
+*.tmp
+*.zip
 .ipynb_checkpoints/
+
+# Development environments
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

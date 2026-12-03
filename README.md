@@ -1,145 +1,107 @@
-# Statistical Recovery and Scalable Approximation for Convexity-Driven Projection
+# Convexity-Driven Projection (CDP)
 
-This release contains the code, raw results, summarized tables, and paper-ready figures used for the manuscript **Statistical Recovery and Scalable Approximation for Convexity-Driven Projection**.
+**A detour-aware approach to linear dimensionality reduction.**
 
-The release is synchronized with the manuscript terminology. **Sparse-graph CDP (k=9)** constructs a symmetrized 9-nearest-neighbor graph and computes **exact weighted shortest paths on that graph**. No separate approximate-shortest-path algorithm or tolerance is used.
+Two locations may be close in straight-line distance yet require a long journey around a wall, hole or obstacle. CDP looks for these misleadingly close pairs in a point cloud using graph shortest paths. It learns linear projection directions that retain their geometric signal, rather than directions chosen solely to maximize variance.
 
-## Directory structure
+![Constructed elliptical cylinder: original geometry, PCA and CDP projections](docs/assets/cylinder_cdp_pca.png)
 
-- `src/` — benchmark generation, exact CDP, computational variants, baselines, metrics, downstream evaluation, and plotting utilities.
-- `scripts/` — experiment and figure/table generation scripts.
-- `results/tables/` — raw and summarized numerical experiment outputs.
-- `paper_outputs/figures/` — paper-ready PDF figures and selected PNG companions.
-- `paper_outputs/tables/` — paper-ready CSV/LaTeX tables.
-- `REPRODUCIBILITY.md` — recorded execution environment, deterministic seeds, and runtime interpretation.
-- `RELEASE_NOTES.md` — synchronization changes made for this release.
-- `VALIDATION_REPORT.txt` — release-integrity checks performed before packaging.
-- `requirements.txt` — Python dependencies.
+*Illustration from the deliberately constructed elliptical-cylinder comparison (fixed realization 200). PCA and CDP optimize different objectives. This is not evidence of universal CDP superiority.*
 
-## Setup
+The research studies population subspace recovery, finite-sample stability, computational approximations and held-out direction retention, together with comparisons on six controlled geometries and four separate constructed CDP–PCA examples. The graph is an estimate of geometry: shortcuts, poor connectivity or a weak eigengap can make CDP unreliable or unidentified.
 
-The recorded full-run environment used Python 3.12.4 and NumPy 2.2.6. Create a fresh environment and install the dependencies.
+## Installation (Windows CMD)
 
-```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS/Linux
-# source .venv/bin/activate
+Use Python 3.12 (the reference run used Python 3.12.10). From the repository root:
 
-pip install -r requirements.txt
+```cmd
+py -3.12 -m venv .venv
+.venv\Scripts\activate.bat
+python --version
+python -E -s -m pip install -r requirements.txt
+python -E -s -m pip check
+python -E -s -m pytest -q tests
 ```
 
-See `REPRODUCIBILITY.md` for the environment information preserved with the release.
+## Reproduce the study
 
-## First check
+Run the commands in order from the repository root. No generated dataset or result is needed to start.
 
-Run the smoke test before launching experiments.
-
-```bash
-python scripts/00_smoke_test.py
+```cmd
+python -E -s experiments\run_study.py --mode quick --stage e1
+python -E -s experiments\pilot.py
+python -E -s experiments\run_study.py --mode full --stage e1 --resume
+python -E -s experiments\run_study.py --mode full --stage main --resume
+python -E -s experiments\cdp_pca_mechanisms\run_demonstrations.py --resume
+python -E -s experiments\generate_paper_outputs.py
 ```
 
-The smoke test checks benchmark generation, graph construction, CDP matrix symmetry/positive semidefiniteness, and basic output dimensions.
+The quick run is isolated and does not produce manuscript results. The full run uses the frozen seeds, candidate-pair normalization, calibration design and uncertainty procedures of the 2026-11-09 release. The availability-only pilot must reproduce the frozen calibration size of 1,000; it is not used to tune retention outcomes. The `--resume` option is for interrupted runs with unchanged code and settings. For a completely fresh reproduction, preserve or move any existing `outputs/`, `results/` and `plots/` directories before starting. Do not reuse checkpoints from a different protocol or changed scientific code. Full runs can be computationally expensive. Execution times are machine dependent.
 
-## Paper experiment map
+An optional full quick diagnostic (`python -E -s experiments/run_study.py --mode quick`) exercises exceptional cases, including unidentified operators. A quick CDP operator need not be identified. Check method failure statuses before treating outputs as valid. Full reporting checks record counts and method statuses.
 
-| Paper component | Main script | Principal stored outputs |
-|---|---|---|
-| Controlled benchmark geometries, Fig. 6.1 | `01_make_fig01_benchmarks.py` | `paper_outputs/figures/Fig06_1_controlled_benchmark_geometries.pdf` |
-| E1 subspace stability/eigengap, Fig. 7.1 and Table 7.1 | `02_run_e1_stability.py` | `E1_subspace_stability_raw.csv`, `E1_subspace_stability_summary.csv`, `Table07_1_subspace_stability.csv` |
-| Fig. 7.1 from stored summary | `02b_make_fig02_from_summary.py` | `Fig07_1_subspace_stability.pdf`, `Fig07_1_subspace_stability.png` |
-| Correct E1 uncertainty from stored raw pairs | `02c_recompute_e1_jackknife.py` | refreshed E1 summary, Table 7.1, and Fig. 7.1 |
-| E2 held-out retention, Fig. 7.3 and Appendix Table A.4 | `03_run_e2_heldout_retention.py` | `E2_heldout_retention_raw.csv`, `E2_heldout_retention_summary.csv`, `Appendix_TableA04_heldout_retention_calibration.csv` |
-| E3 computational variants, Table 7.2 | `04_run_e3_runtime_accuracy.py` | `E3_runtime_accuracy_raw.csv`, `E3_runtime_accuracy_summary.csv`, `Table07_2_runtime_accuracy.csv` |
-| E4 baseline comparison, Table 7.3 | `05_run_e4_baseline_comparison.py` | `E4_baseline_comparison_raw.csv`, `E4_baseline_comparison_summary.csv`, `Table07_3_baseline_comparison.csv`, contrasts |
-| Runtime-accuracy tradeoff, Fig. 7.2 | `06_make_fig03_runtime_tradeoff.py` | `Fig07_2_runtime_accuracy_tradeoff.pdf` |
-| Representative projections, Fig. 7.4 | `07_make_fig05_representative_projections.py` | `Fig07_4_representative_projections.pdf` |
-| E5 downstream performance, Table 7.4 | `08_run_e5_downstream_performance.py` | `E5_downstream_performance_raw.csv`, `E5_downstream_performance_summary.csv`, `Table07_4_downstream_performance.csv` |
-| Metric-task correlations, Fig. 7.5 and Table 7.5 | `09_make_fig06_table06_metric_task_correlations.py` | `E6_metric_task_correlations_raw.csv`, `E6_metric_task_correlations_summary.csv`, `Table07_5_metric_task_correlations.csv`, `Fig07_5_metric_task_correlations.pdf` |
-| Appendix graph-connectivity diagnostics, Table A.2 | `10_make_appendix_graph_diagnostics.py` | `Appendix_TableA02_graph_diagnostics.csv` |
-| Robustness diagnostic, Appendix Table A.6 | `12_run_appendix_robustness_diagnostic.py` | `E7_robustness_diagnostic_raw.csv`, `Appendix_TableA06_robustness_diagnostic.csv` |
-| Sampled-pair fidelity, Appendix Fig. A.1 and Table A.3 | `13_run_sampled_pair_fidelity.py` | all `E3b_sampled_pair_*` files, `Appendix_TableA03_sampled_pair_fidelity.csv`, `Appendix_TableA03_sampled_pair_fidelity.tex`, `Appendix_FigA01_sampled_pair_fidelity.pdf`, `Appendix_FigA01_sampled_pair_fidelity.png` |
+## Repository structure
 
-## Quick checks
+- `src/cdp/`: shared CDP algorithms, benchmarks, variants, metrics, baselines and statistical routines.
+- `config/`: frozen main-study protocol and constructed-study reporting configuration.
+- `experiments/`: executable pilot, full studies and reporting.
+- `tests/`: numerical and protocol checks.
+- `docs/assets/`: selected README illustration only.
+- `outputs/`: generated raw records, arrays, checkpoints and statistical summaries (ignored by Git).
+- `results/paper/`, `results/appendix/`: numbered manuscript tables, generated locally (ignored).
+- `plots/paper/`, `plots/appendix/`: numbered manuscript PDF figures, generated locally (ignored).
 
-The principal stochastic experiment scripts support a reduced `--quick` mode.
+## Manuscript output mapping
 
-```bash
-python scripts/02_run_e1_stability.py --quick
-python scripts/03_run_e2_heldout_retention.py --quick
-python scripts/04_run_e3_runtime_accuracy.py --quick
-python scripts/05_run_e4_baseline_comparison.py --quick --n-boot 200
-python scripts/08_run_e5_downstream_performance.py --quick --n-boot 200
-python scripts/09_make_fig06_table06_metric_task_correlations.py --quick --n-boot 200
-python scripts/13_run_sampled_pair_fidelity.py --quick
-```
+The numbering follows the manuscript; the experimental protocol remains that of the 9 November 2026 archival release. Supplementary figures and tables continue the main sequence. Empirical tables are generated as LaTeX tabular fragments and CSVs of the displayed cells; the raw numeric summaries remain in `outputs/full/summary/` and `outputs/mechanisms/`. The three static tables (1: dimension protocol, 8: notation, 13: baseline settings) are not numerical experiments. Their settings are documented in the protocol and manuscript.
 
-Quick mode is for code-path validation only and does not reproduce the paper tables.
+| Item | Content |
+|---|---|
+| Fig01 | Controlled benchmark geometries |
+| Fig02 / Table02 | Subspace stability |
+| Fig03 / Table03 | Runtime and approximation fidelity |
+| Fig04 / Table11 | Independent held-out retention |
+| Fig05 / Table04 | Representative projections and embedding metrics |
+| Fig06 / Table05 | Constructed cylinder comparison |
+| Table06 | Downstream performance |
+| Fig07 / Table07 | Metric–task correlations |
+| Table09 | Stability endpoint diagnostics |
+| Fig08 / Table10 | Sampled-pair fidelity |
+| Table12 | Prespecified paired method contrasts |
+| Table14 | Gaussian coordinate perturbation robustness |
+| Fig09 / Fig10 / Table15 / Table16 | Constructed comparisons, common loop probes and intrinsic-metric diagnostics |
 
-## Full reproduction
+The reporting step generates 10 numbered PDF figures and 13 empirical tables (CSV and LaTeX) from the full runs, not from bundled snapshots. The historical exploration and manuscript compilation tools belong to the original archival release, which is not included here. This repository reproduces the frozen final experimental designs, not their exploratory selection history.
 
-From the repository root, run the following commands in order.
+## Reference computing environment
 
-```bash
-python scripts/00_smoke_test.py
-python scripts/01_make_fig01_benchmarks.py
-python scripts/02_run_e1_stability.py
-python scripts/02b_make_fig02_from_summary.py
-python scripts/03_run_e2_heldout_retention.py
-python scripts/04_run_e3_runtime_accuracy.py
-python scripts/06_make_fig03_runtime_tradeoff.py
-python scripts/05_run_e4_baseline_comparison.py --n-boot 5000
-python scripts/07_make_fig05_representative_projections.py
-python scripts/08_run_e5_downstream_performance.py --n-boot 5000
-python scripts/09_make_fig06_table06_metric_task_correlations.py --n-boot 5000
-python scripts/10_make_appendix_graph_diagnostics.py
-python scripts/12_run_appendix_robustness_diagnostic.py
-python scripts/13_run_sampled_pair_fidelity.py
-```
+The complete Windows run on 2 December 2026 is the reference for the revised manuscript outputs. The experimental protocol is unchanged from the 9 November 2026 archival release.
 
-The full scripts can be computationally expensive. The release already includes the raw and summarized outputs used by the paper, so figure/table-only scripts can be rerun from stored results where provided.
+| Component | Reference configuration |
+|---|---|
+| Operating system | Windows 11, build 26200, 64-bit |
+| Processor | 12th Gen Intel Core i7-1255U |
+| CPU cores / logical processors | 10 / 12 |
+| Physical memory reported by Windows | 15.69 GiB |
+| Python | 3.12.10, 64-bit (MSC v.1943) |
+| Main-study computational threads | 1 |
+| OpenBLAS | 0.3.30 |
+| NumPy / SciPy | 2.3.5 / 1.17.0 |
+| scikit-learn / UMAP-learn | 1.8.0 / 0.5.12 |
+| Numba / llvmlite / PyNNDescent | 0.67.0 / 0.49.0 / 0.6.0 |
+| pandas / Matplotlib | 2.2.3 / 3.10.8 |
 
-## Computational variants
+The complete pinned dependency list is in `requirements.txt`. Experimental parameters are in the configuration files. The main study records its execution environment and protocol information alongside its outputs.
 
-The E3 comparison uses four methods.
+## Notes on reproducibility
 
-- **Exact CDP** — symmetrized `k=15` graph with exact weighted shortest paths.
-- **Sparse-graph CDP (k=9)** — symmetrized `k=9` graph with exact weighted shortest paths; this isolates graph sparsification.
-- **Truncated-pair CDP** — uses the exact `k=15` graph, forms the usual admissible set, and retains admissible pairs at or below the median admissible graph distance.
-- **Landmark CDP** — uses 100 uniformly sampled landmark nodes and landmark-mediated distances.
+- All experiments use fixed random seeds, benchmark definitions, sample sizes, hyperparameters and statistical procedures specified in the supplied configuration files. Retain these settings when reproducing the manuscript.
+- Numerical results may vary across hardware platforms, operating systems and numerical-library implementations, even with fixed random seeds and pinned dependency versions. Assess agreement using appropriate numerical tolerances and the reported precision.
+- Computational runtimes depend on hardware, software configuration and execution conditions. Identical execution times or relative runtime rankings are not guaranteed.
+- Nonlinear embedding methods may exhibit cross-environment variability despite fixed random seeds.
+- For a fresh reproduction, use a clean Python environment with the specified dependencies and do not reuse previously generated outputs or checkpoints.
+- All empirical tables and manuscript figures are generated locally from the supplied source code. Precomputed experimental outputs are not included, apart from the explanatory illustration in `docs/assets/`.
 
-All three graph/pair-set variants use full candidate-pair normalization, as in the manuscript.
+## Citation and rights
 
-## Sampled-pair CDP
-
-`13_run_sampled_pair_fidelity.py` implements the sampled-pair estimator aligned with the conditional concentration proposition. Candidate pairs are drawn independently and uniformly **with replacement** from all `n(n-1)/2` unordered pairs; inadmissible draws contribute zero; the operator is divided by `M`.
-
-The full design uses
-
-- six benchmarks;
-- ten benchmark seeds;
-- `M = 1000, 2500, 5000, 10000, 25000, 50000, 100000`;
-- 20 pair-sampling replicates for each benchmark-seed-`M` combination.
-
-The stored raw file contains 8,400 sampled operators. The stored rate diagnostic reports an overall log-log slope of `-0.508687` for median absolute operator error versus `M`. Among 5,322 sampled operators satisfying the empirical Davis-Kahan separation condition, the stored run records zero numerical violations of the corresponding envelope.
-
-## Realization-level uncertainty for subspace stability
-
-The E1 point estimate is the mean of all pairwise subspace distances among the ten independently fitted subspaces. The 45 pairwise distances are dependent because pairs share realizations. The paper therefore treats the mean pairwise distance as an order-two U-statistic and uses a **delete-one realization jackknife** for its 95% interval. The independent resampling units are the ten fitted realizations, not the 45 pairwise distances.
-
-`02_run_e1_stability.py` computes this interval directly during a full E1 run. When the stored raw E1 output is already available, `02c_recompute_e1_jackknife.py` refreshes the E1 summary, Table 7.1, and Fig. 7.1 without rerunning graph construction or CDP fitting.
-
-## Corrected clustered bootstrap for Table 7.5
-
-The metric-task correlation script uses the manuscript-aligned repeated-measures bootstrap. It resamples
-
-1. benchmark clusters, then
-2. realization seeds within each selected benchmark, while
-3. carrying all method rows from a selected realization together.
-
-This preserves the dependence induced by evaluating all methods on the same benchmark realization. The included `Table07_5_metric_task_correlations.csv` contains the refreshed 5,000-repetition confidence intervals.
-
-## Stored outputs and timing
-
-Raw numerical results used to make the paper tables are retained under `results/tables/`. Paper-ready artifacts are retained under `paper_outputs/`. Timing values can vary across machines; use the included timing outputs for the manuscript values and rerun timing experiments only when a new hardware/software environment is intentionally being evaluated.
+Suman Sanyal and Adlino Vital Afonso, *Population Subspace Recovery and Scalable Approximation for Convexity-Driven Projection* (unpublished manuscript, 2026). See `CITATION.cff`. No open-source license has been granted in the supplied release; see `LICENSE_STATUS.md`. Keep the repository private until the authors approve its release and licensing.

@@ -1,0 +1,10 @@
+{
+  "experiment_directory": "experiments/cdp_pca_mechanisms",
+  "representative_seed": 200,
+  "summary": "Arithmetic mean and full minimum--maximum range across connected successful fitting/calibration realizations; ranges are not confidence intervals.",
+  "figures": {
+    "FigureMechanismCylinder": "Fig07_cylinder_CDP_PCA.pdf",
+    "FigureMechanismBranches": "Appendix_FigA03_branch_CDP_PCA.pdf",
+    "FigureMechanismProbes": "Appendix_FigA04_loop_probes_control.pdf"
+  }
+}

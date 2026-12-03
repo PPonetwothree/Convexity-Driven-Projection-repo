@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "frozen": true,
+  "benchmarks": [
+    "annulus",
+    "u_shaped_domain",
+    "two_room_layout",
+    "punctured_swiss_roll",
+    "torus",
+    "warehouse_layout"
+  ],
+  "seeds": [
+    42,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "pilot_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+  ],
+  "n": 1000,
+  "q": 2,
+  "ambient_dimension": 10,
+  "tau": 0.1,
+  "knn": 15,
+  "epsilon_num": 1e-12,
+  "spectral_absolute_tolerance": 1e-15,
+  "spectral_relative_tolerance": 1e-10,
+  "nuisance_sd": 0.01,
+  "pair_block_size": 100000,
+  "e1_sample_sizes": [
+    500,
+    1000,
+    2000,
+    5000
+  ],
+  "calibration": {
+    "n_fit": 1000,
+    "n_cal": 1000,
+    "pilot_sizes": [
+      1000,
+      2000,
+      4000
+    ],
+    "min_pairs": 100,
+    "min_strong_pairs": 10,
+    "strong_quantile": 0.1,
+    "gap_quantiles": [
+      0.5,
+      0.9,
+      0.95
+    ],
+    "decision_rule": "First sample size with connected calibration graphs, >=100 admissible pairs and >=10 strongest pairs in every pilot realization. No certificate gaps are computed in the pilot."
+  },
+  "sample_budgets": [
+    1000,
+    2500,
+    5000,
+    10000,
+    25000,
+    50000,
+    100000
+  ],
+  "sample_replicates": 20,
+  "timing_warmups": 1,
+  "timing_repeats": 5,
+  "timing_summary": "median per fixed dataset, then mean over benchmark-realization blocks",
+  "threads": 1,
+  "sparse_knn": 9,
+  "landmarks": 100,
+  "truncation_quantile": 0.5,
+  "robustness_noise_factor": 0.15,
+  "trim_quantile": 0.95,
+  "evaluation_pairs": 20000,
+  "shortcut_threshold": 0.05,
+  "reachability_quantile": 0.25,
+  "methods": [
+    "PCA",
+    "Random projection",
+    "Isomap",
+    "LLE",
+    "Laplacian eigenmaps",
+    "UMAP",
+    "t-SNE",
+    "CDP"
+  ],
+  "baseline_settings": {
+    "n_neighbors": 15,
+    "umap_min_dist": 0.1,
+    "tsne_perplexity": 30,
+    "tsne_max_iter": 750,
+    "tsne_learning_rate": "auto",
+    "tsne_init": "pca",
+    "lle_method": "standard",
+    "lle_eigen_solver": "auto",
+    "kmeans_n_init": 20
+  },
+  "bootstrap": {
+    "repetitions": 5000,
+    "confidence": 0.95,
+    "ordering": "benchmark order, seed order, method order from this file; benchmark draw then seed draw separately for each selected benchmark occurrence; retain all methods in each realization block",
+    "standardization": "For E6, subtract pooled method-realization mean and divide population SD within each original benchmark once before bootstrap. Bootstrap intervals are conditional on these observed standardizers. Spearman ranks are recomputed in each resample.",
+    "percentile_method": "linear",
+    "e1": "delete-one-realization jackknife with Student t critical value, df=9, clipped to [0,1]"
+  },
+  "random": {
+    "generator": "PCG64",
+    "root_entropy": 20260920,
+    "key_order": [
+      "root_entropy",
+      "benchmark_id",
+      "realization_seed",
+      "sample_size",
+      "stream_id",
+      "extra_ids"
+    ],
+    "benchmark_ids": {
+      "annulus": 1,
+      "u_shaped_domain": 2,
+      "two_room_layout": 3,
+      "punctured_swiss_roll": 4,
+      "torus": 5,
+      "warehouse_layout": 6
+    },
+    "streams": {
+      "geometry": 11,
+      "nuisance": 12,
+      "calibration_geometry": 21,
+      "calibration_nuisance": 22,
+      "pair_sampling": 31,
+      "evaluation_pairs": 32,
+      "downstream_pairs": 33,
+      "landmarks": 34,
+      "bootstrap": 41,
+      "method": 51,
+      "clustering": 52,
+      "robustness_noise": 61
+    }
+  },
+  "geometry": {
+    "annulus_radii": [
+      0.35,
+      1.0
+    ],
+    "u_square": 2.0,
+    "u_arm_width": 0.45,
+    "two_room_square": 2.0,
+    "wall_x": [
+      0.95,
+      1.05
+    ],
+    "door_y": [
+      0.85,
+      1.15
+    ],
+    "warehouse_square": 4.0,
+    "warehouse_centers": [
+      0.8,
+      2.0,
+      3.2
+    ],
+    "warehouse_obstacle_side": 0.5,
+    "swiss_t_pi": [
+      1.5,
+      4.5
+    ],
+    "swiss_height": [
+      0.0,
+      2.0
+    ],
+    "swiss_hole_t": [
+      7.0,
+      9.0
+    ],
+    "swiss_hole_h": [
+      0.7,
+      1.3
+    ],
+    "torus_radii": [
+      1.0,
+      0.35
+    ]
+  },
+  "figures": {
+    "geometry": "Fig01_controlled_benchmark_geometries.pdf",
+    "stability": "Fig02_subspace_stability.pdf",
+    "calibration": "Fig03_heldout_retention_calibration.pdf",
+    "runtime": "Fig04_runtime_accuracy_tradeoff.pdf",
+    "projections": "Fig05_representative_projections.pdf",
+    "correlations": "Fig06_metric_task_correlations.pdf",
+    "sampled": "Appendix_FigA02_sampled_pair_fidelity.pdf"
+  },
+  "frozen_at_utc": "2026-09-20T09:04:11.201297+00:00",
+  "metric_distance_tolerance": 1e-12
+}

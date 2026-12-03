@@ -1,0 +1,102 @@
+{
+  "purpose": "Purpose-designed mechanism demonstrations, selected after explicit pilots; not a representative benchmark or a modification of the paper study.",
+  "root_entropy": 20261030,
+  "fitting_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+  ],
+  "pilot_seeds": [
+    401,
+    402,
+    403,
+    404
+  ],
+  "n_fit": 2000,
+  "n_calibration": 2000,
+  "q": 2,
+  "knn": 15,
+  "tau": 0.1,
+  "epsilon_num": 1e-12,
+  "preprocessing": "Subtract fitting mean and divide by fitting Euclidean diameter. Apply exactly the same scalar transformation to calibration. No per-coordinate standardization.",
+  "streams": {
+    "fit_angle": 11,
+    "fit_height": 12,
+    "fit_branch1": 13,
+    "fit_branch2": 14,
+    "fit_noise": 15,
+    "cal_angle": 21,
+    "cal_height": 22,
+    "cal_branch1": 23,
+    "cal_branch2": 24,
+    "cal_noise": 25
+  },
+  "representative_seed": 200,
+  "summary": "Arithmetic means and full min-max ranges over ten fresh fitting/calibration seed pairs; no seeds omitted.",
+  "datasets": [
+    {
+      "name": "elliptical_cylinder_3d",
+      "id": 1,
+      "kind": "cylinder",
+      "title": "Tall elliptical cylinder",
+      "dimension": 3,
+      "a": 1.15,
+      "b": 1.0,
+      "half_height": 12.0
+    },
+    {
+      "name": "loop_one_branch_3d",
+      "id": 2,
+      "kind": "branches",
+      "title": "Loop with one long branch",
+      "dimension": 3,
+      "loop_fraction": 0.75,
+      "branch_length": 15.0,
+      "n_branches": 1,
+      "stratified_branches": true
+    },
+    {
+      "name": "loop_two_branches_4d",
+      "id": 3,
+      "kind": "branches",
+      "title": "Loop with two long branches",
+      "dimension": 4,
+      "loop_fraction": 0.75,
+      "branch_length": 15.0,
+      "n_branches": 2,
+      "stratified_branches": true
+    },
+    {
+      "name": "planar_loop_control_3d",
+      "id": 4,
+      "kind": "control",
+      "title": "Thin planar loop: agreement control",
+      "dimension": 3,
+      "a": 1.15,
+      "b": 1.0,
+      "noise_sd": 0.005
+    }
+  ],
+  "protocol_revision": 2,
+  "prior_validation_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "branch_sampling": "Fixed allocation, one independently jittered point in each equal-length branch stratum. Motivated by initial validation connectivity failure; no CDP parameter changes.",
+  "frozen_before_final_validation": true
+}

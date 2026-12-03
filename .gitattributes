@@ -1,0 +1,9 @@
+# Keep committed source bytes stable on Windows as well as Unix.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.npz binary
+*.npy binary
+*.zip binary
+
