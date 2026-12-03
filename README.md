@@ -75,8 +75,6 @@ The reporting step generates 10 numbered PDF figures and 13 empirical tables (CS
 
 ## Reference computing environment
 
-The complete Windows run on 2 December 2026 is the reference for the revised manuscript outputs. The experimental protocol is unchanged from the 9 November 2026 archival release.
-
 | Component | Reference configuration |
 |---|---|
 | Operating system | Windows 11, build 26200, 64-bit |
