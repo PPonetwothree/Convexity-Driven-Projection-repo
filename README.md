@@ -102,4 +102,4 @@ The complete pinned dependency list is in `requirements.txt`. Experimental param
 
 ## Citation and rights
 
-Suman Sanyal and Adlino Vital Afonso, *Population Subspace Recovery and Scalable Approximation for Convexity-Driven Projection* (unpublished manuscript, 2026). See `CITATION.cff`. No open-source license has been granted in the supplied release; see `LICENSE_STATUS.md`. Keep the repository private until the authors approve its release and licensing.
+Suman Sanyal, Adlino Vital Afonso, Soumya Chanda, and Yash Gautam, *Population Subspace Recovery and Controlled Approximation for Convexity-Driven Projection* (unpublished manuscript, 2026). See `CITATION.cff`. No open-source license has been granted in the supplied release; see `LICENSE_STATUS.md`. Keep the repository private until the authors approve its release and licensing.
