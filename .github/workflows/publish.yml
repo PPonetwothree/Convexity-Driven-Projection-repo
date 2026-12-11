@@ -11,6 +11,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      provenance:
+        description: "Attach Sigstore provenance attestations (turn off only if Sigstore is down)"
+        type: boolean
+        default: true
 
 jobs:
   build:
@@ -45,8 +50,41 @@ jobs:
         with:
           name: dist
           path: dist/
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      # Provenance: PEP 740 attestations signed with Sigstore. Signing needs
+      # Sigstore's Rekor log, which had a 502 outage on our first release, so
+      # try up to three times. Nothing reaches PyPI until signing succeeds, so
+      # a failed attempt uploads nothing and retrying is safe.
+      - name: Publish with provenance (attempt 1)
+        id: try1
+        if: github.event_name == 'release' || inputs.provenance
+        continue-on-error: true
+        uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          # Sigstore attestations are optional; Sigstore's Rekor log returned
-          # HTTP 502 on the first release and blocked the upload.
+          attestations: true
+      - name: Wait before retrying
+        if: steps.try1.outcome == 'failure'
+        run: sleep 120
+      - name: Publish with provenance (attempt 2)
+        id: try2
+        if: steps.try1.outcome == 'failure'
+        continue-on-error: true
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+          skip-existing: true
+      - name: Wait before retrying
+        if: steps.try2.outcome == 'failure'
+        run: sleep 300
+      - name: Publish with provenance (attempt 3)
+        if: steps.try2.outcome == 'failure'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+          skip-existing: true
+      # Manual escape hatch: Actions > publish > Run workflow, untick
+      # "provenance". Publishes without attestations.
+      - name: Publish without provenance
+        if: github.event_name == 'workflow_dispatch' && !inputs.provenance
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
           attestations: false

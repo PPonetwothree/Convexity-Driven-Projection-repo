@@ -1,5 +1,12 @@
 # Changelog for convexdp
 
+## 0.1.2 (2026-12-11)
+
+- Releases carry PyPI provenance again: the wheel and source archive are
+  published with Sigstore-signed PEP 740 attestations, verifiable on PyPI.
+  The publish workflow retries signing up to three times to ride out
+  Sigstore outages. No code changes.
+
 ## 0.1.1 (2026-12-11)
 
 - Command line: an unreadable input file (for example a header line without
