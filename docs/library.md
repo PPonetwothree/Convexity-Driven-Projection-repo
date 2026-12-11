@@ -8,8 +8,8 @@ graph shortest paths and returns the *linear* directions that keep them apart,
 rather than the directions of largest variance (PCA).
 
 ```bash
-pip install convexdp        # once published to PyPI
-pip install "git+https://github.com/PPonetwothree/Convexity-Driven-Projection-repo"
+pip install convexdp
+pip install "git+https://github.com/PPonetwothree/Convexity-Driven-Projection-repo"   # development version
 ```
 
 Both the install name and the import name are `convexdp`. Requires Python 3.10+, NumPy, SciPy and scikit-learn.
