@@ -10,6 +10,21 @@ Two locations may be close in straight-line distance yet require a long journey 
 
 The research studies population subspace recovery, finite-sample stability, computational approximations and held-out direction retention, together with comparisons on six controlled geometries and four separate constructed CDP–PCA examples. The graph is an estimate of geometry: shortcuts, poor connectivity or a weak eigengap can make CDP unreliable or unidentified.
 
+## Use CDP as a Python library
+
+The `convexdp` package in `lib/convexdp/` is a general-purpose, pip-installable implementation with a scikit-learn API. It is independent of the frozen study code below.
+
+```bash
+pip install "git+https://github.com/PPonetwothree/Convexity-Driven-Projection-repo"
+```
+
+```python
+from convexdp import CDP
+Y = CDP(n_components=2).fit_transform(X)
+```
+
+It adds exact and landmark geodesics, truncated-pair and robust reweighting variants, clear errors when the projection is not identified, synthetic datasets, diagnostics and a `convexdp` command-line tool. Start with the [usage manual](docs/usage.md); [docs/library.md](docs/library.md) has the full reference.
+
 ## Installation (Windows CMD)
 
 Use Python 3.12 (the reference run used Python 3.12.10). From the repository root:
@@ -42,6 +57,7 @@ An optional full quick diagnostic (`python -E -s experiments/run_study.py --mode
 
 ## Repository structure
 
+- `lib/convexdp/`: the installable `convexdp` library (see `docs/library.md`); packaged by `pyproject.toml`.
 - `src/cdp/`: shared CDP algorithms, benchmarks, variants, metrics, baselines and statistical routines.
 - `config/`: frozen main-study protocol and constructed-study reporting configuration.
 - `experiments/`: executable pilot, full studies and reporting.
