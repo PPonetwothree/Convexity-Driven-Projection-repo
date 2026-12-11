@@ -106,6 +106,9 @@ def diameter(X: FloatArray) -> float:
     n = X.shape[0]
     if n < 2:
         return 0.0
+    # Centre first: the Gram-matrix formula below loses precision to
+    # cancellation when the data carry a large common offset.
+    X = X - X.mean(axis=0)
     sq = np.einsum("ij,ij->i", X, X)
     best = 0.0
     step = max(1, _BLOCK_ENTRIES // n)

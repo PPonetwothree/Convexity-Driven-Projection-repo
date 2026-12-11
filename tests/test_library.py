@@ -68,6 +68,9 @@ def test_scale_and_translation_invariance(rooms):
     b = CDP().fit(7.5 * rooms + 3.0)
     assert np.allclose(a.components_, b.components_, atol=1e-8)
     assert np.isclose(b.tau_, 7.5 * a.tau_)
+    c = CDP().fit(rooms + 1e8)
+    assert np.isclose(c.tau_, a.tau_, rtol=1e-6)
+    assert subspace_distance(a.components_, c.components_) < 1e-6
 
 
 def test_deterministic_signs_and_function_api(rooms):
