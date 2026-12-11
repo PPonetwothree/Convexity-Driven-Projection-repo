@@ -15,7 +15,7 @@ The research studies population subspace recovery, finite-sample stability, comp
 The `convexdp` package in `lib/convexdp/` is a general-purpose, pip-installable implementation with a scikit-learn API. It is independent of the frozen study code below.
 
 ```bash
-pip install "git+https://github.com/PPonetwothree/Convexity-Driven-Projection-repo"
+pip install convexdp
 ```
 
 ```python

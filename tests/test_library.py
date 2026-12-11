@@ -232,6 +232,8 @@ def test_cli(tmp_path, rooms):
     assert np.allclose(Y, CDP().fit_transform(rooms))
     assert np.loadtxt(comp, delimiter=",").shape == (2, 10)
     assert main([str(src), "--skip-header", "-k", "20"]) == 1
+    assert main([str(src)]) == 1  # header line without --skip-header
+    assert main([str(tmp_path / "missing.csv")]) == 1
 
 
 def test_version():

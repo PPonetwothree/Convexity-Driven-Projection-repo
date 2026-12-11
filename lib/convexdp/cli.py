@@ -40,7 +40,16 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = _parser().parse_args(argv)
     delim = "\t" if args.delimiter in ("\\t", "tab") else args.delimiter
     src = sys.stdin if args.input == "-" else args.input
-    X = np.loadtxt(src, delimiter=delim, skiprows=1 if args.skip_header else 0, ndmin=2)
+    try:
+        X = np.loadtxt(src, delimiter=delim, skiprows=1 if args.skip_header else 0, ndmin=2)
+    except (OSError, ValueError) as exc:
+        hint = (
+            " (use --skip-header if the first line holds column names)"
+            if isinstance(exc, ValueError) and not args.skip_header
+            else ""
+        )
+        print(f"convexdp: error: could not read {args.input}: {exc}{hint}", file=sys.stderr)
+        return 1
     model = CDP(
         args.n_components,
         n_neighbors=args.n_neighbors,
