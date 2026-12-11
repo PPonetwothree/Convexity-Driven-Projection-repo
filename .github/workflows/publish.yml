@@ -46,3 +46,7 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Sigstore attestations are optional; Sigstore's Rekor log returned
+          # HTTP 502 on the first release and blocked the upload.
+          attestations: false
