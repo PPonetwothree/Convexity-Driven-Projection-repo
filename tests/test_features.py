@@ -143,7 +143,7 @@ def test_missing_values(rooms):
 
 def test_pandas_in_and_out(rooms):
     pd = pytest.importorskip("pandas")
-    df = pd.DataFrame(rooms, columns=[f"c{i}" for i in range(rooms.shape[1])])
+    df = pd.DataFrame(rooms.copy(), columns=[f"c{i}" for i in range(rooms.shape[1])])
     df.iloc[3, 2] = np.nan
     out = CDP(missing="mean").set_output(transform="pandas").fit_transform(df)
     assert isinstance(out, pd.DataFrame)
