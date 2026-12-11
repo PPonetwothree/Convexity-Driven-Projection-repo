@@ -13,6 +13,7 @@ pip install "git+https://github.com/PPonetwothree/Convexity-Driven-Projection-re
 ```
 
 Both the install name and the import name are `convexdp`. Requires Python 3.10+, NumPy, SciPy and scikit-learn.
+New to the library? Start with the beginner-friendly [usage manual](usage.md).
 
 ## Quick start
 
