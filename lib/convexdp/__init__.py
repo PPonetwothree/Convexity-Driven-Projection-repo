@@ -9,6 +9,8 @@ Quick start::
 
     from convexdp import CDP
     Y = CDP(n_components=2).fit_transform(X)
+
+Plots live in :mod:`convexdp.plotting` (needs matplotlib).
 """
 
 from ._core import DetourPairs
@@ -20,18 +22,43 @@ from .exceptions import (
     UnidentifiedProjectionWarning,
 )
 from .metrics import evaluate_projection, subspace_distance
+from .analysis import (
+    bootstrap_stability,
+    compare_methods,
+    detour_scorer,
+    neighbors_sweep,
+    parameter_sweep,
+    tau_sweep,
+)
+from .minibatch import MiniBatchCDP
+from .outliers import DetourOutlierDetector
+from .persistence import load, save
+from .variants import KernelCDP, SparseCDP, SupervisedCDP
 
-__version__ = "0.1.2"
+__version__ = "0.2.0"
 
 __all__ = [
     "CDP",
     "CDPWarning",
+    "DetourOutlierDetector",
     "DetourPairs",
     "DisconnectedGraphWarning",
+    "KernelCDP",
+    "MiniBatchCDP",
+    "SparseCDP",
+    "SupervisedCDP",
     "UnidentifiedProjectionError",
     "UnidentifiedProjectionWarning",
+    "bootstrap_stability",
     "cdp_project",
+    "compare_methods",
+    "detour_scorer",
     "evaluate_projection",
+    "load",
+    "neighbors_sweep",
+    "parameter_sweep",
+    "save",
     "subspace_distance",
+    "tau_sweep",
     "__version__",
 ]

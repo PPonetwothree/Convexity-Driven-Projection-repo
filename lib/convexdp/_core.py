@@ -58,6 +58,12 @@ class DetourPairs:
         m = self.weight > 0
         return DetourPairs(self.i[m], self.j[m], self.euclidean[m], self.geodesic[m], self.weight[m])
 
+    def strongest(self, n: int = 30) -> "DetourPairs":
+        """The ``n`` pairs with the largest positive weights, strongest first."""
+        pos = np.flatnonzero(self.weight > 0)
+        top = pos[np.argsort(-self.weight[pos], kind="stable")[: max(0, int(n))]]
+        return DetourPairs(self.i[top], self.j[top], self.euclidean[top], self.geodesic[top], self.weight[top])
+
 
 def detour_coefficients(
     delta: FloatArray,
@@ -98,7 +104,9 @@ def accumulate_operator(X: FloatArray, i: IntArray, j: IntArray, c: FloatArray) 
     step = max(1, (1 << 22) // max(d, 1))
     for s in range(0, len(i), step):
         diff = X[i[s : s + step]] - X[j[s : s + step]]
-        U = diff / np.linalg.norm(diff, axis=1)[:, None]
+        norm = np.linalg.norm(diff, axis=1)
+        norm[norm == 0] = 1.0  # coincident points contribute nothing
+        U = diff / norm[:, None]
         S += (U * c[s : s + step, None]).T @ U
     S /= max(n * (n - 1) // 2, 1)
     return (S + S.T) / 2

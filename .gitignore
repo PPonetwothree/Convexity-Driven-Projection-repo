@@ -43,3 +43,10 @@ Thumbs.db
 /dist/
 /build/
 *.egg-info/
+
+# Files written by running the usage-manual examples
+/cdp_model.joblib
+/cdp_two_rooms.png
+/detour_pairs.png
+/model.joblib
+/small.joblib

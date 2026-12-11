@@ -119,11 +119,22 @@ def diameter(X: FloatArray) -> float:
     return float(np.sqrt(max(best, 0.0)))
 
 
-def exact_pair_distances(G: csr_matrix, i: IntArray, j: IntArray) -> FloatArray:
+def _pair_block(G: csr_matrix, block: IntArray, counts: IntArray, targets: IntArray) -> FloatArray:
+    """Distances from each source in ``block`` to its own targets."""
+    D = dijkstra(G, directed=False, indices=block)
+    row = np.repeat(np.arange(len(block)), counts)
+    return D[row, targets]
+
+
+def exact_pair_distances(
+    G: csr_matrix, i: IntArray, j: IntArray, n_jobs: Optional[int] = None
+) -> FloatArray:
     """Exact shortest-path distances for the given pairs.
 
     Dijkstra is run from the distinct sources in blocks, so memory stays at
-    ``O(block * n)`` rather than ``O(n**2)``.
+    ``O(block * n)`` rather than ``O(n**2)``. With ``n_jobs`` other than
+    ``None`` or ``1``, the blocks are shared out over worker processes; the
+    distances are identical either way.
     """
     n = G.shape[0]
     out = np.empty(len(i))
@@ -133,14 +144,36 @@ def exact_pair_distances(G: csr_matrix, i: IntArray, j: IntArray) -> FloatArray:
     si, sj = i[order], j[order]
     sources, starts = np.unique(si, return_index=True)
     starts = np.append(starts, len(si))
+    counts = np.diff(starts)
     step = max(1, _BLOCK_ENTRIES // max(n, 1))
-    for b in range(0, len(sources), step):
-        block = sources[b : b + step]
-        D = dijkstra(G, directed=False, indices=block)
-        lo, hi = starts[b], starts[min(b + step, len(sources))]
-        row = np.repeat(np.arange(len(block)), np.diff(starts[b : b + len(block) + 1]))
-        out[order[lo:hi]] = D[row, sj[lo:hi]]
+    workers = _effective_jobs(n_jobs)
+    if workers > 1 and len(sources) > 1:
+        # Smaller blocks so that every worker gets several.
+        step = max(1, min(step, -(-len(sources) // (4 * workers))))
+    blocks = [(b, min(b + step, len(sources))) for b in range(0, len(sources), step)]
+    if workers > 1 and len(blocks) > 1:
+        from joblib import Parallel, delayed
+
+        parts = Parallel(n_jobs=workers)(
+            delayed(_pair_block)(G, sources[a:b], counts[a:b], sj[starts[a] : starts[b]])
+            for a, b in blocks
+        )
+        for (a, b), vals in zip(blocks, parts):
+            out[order[starts[a] : starts[b]]] = vals
+        return out
+    for a, b in blocks:
+        out[order[starts[a] : starts[b]]] = _pair_block(
+            G, sources[a:b], counts[a:b], sj[starts[a] : starts[b]]
+        )
     return out
+
+
+def _effective_jobs(n_jobs: Optional[int]) -> int:
+    if n_jobs is None or n_jobs == 1:
+        return 1
+    from joblib import cpu_count
+
+    return max(1, cpu_count() + 1 + n_jobs if n_jobs < 0 else n_jobs)
 
 
 def landmark_pair_distances(
