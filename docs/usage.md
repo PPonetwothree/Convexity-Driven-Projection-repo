@@ -1093,9 +1093,14 @@ python -m twine check --strict dist/*
 
 `convexdp` is released under the **BSD 3-Clause License**
 (`lib/convexdp/LICENSE`, included in every installed copy). Copyright (c) 2026
-Suman Sanyal, Adlino Vital Afonso, Soumya Chanda and Yash Gautam. The licence
-covers the `convexdp` library only; see `LICENSE_STATUS.md` for the rest of
-the repository.
+Suman Sanyal, Adlino Vital Afonso, Soumya Chanda and Yash Gautam, and Aadi
+Singh.
+
+**Maintainer:** Aadi Singh (aadisingh263702@gmail.com). Please report bugs and
+questions as [GitHub issues](https://github.com/PPonetwothree/Convexity-Driven-Projection-repo/issues).
+
+The rest of the repository (the paper's study code) is licensed under the
+Apache License 2.0; see `LICENSE`, `NOTICE` and `LICENSE_STATUS.md`.
 
 If you use CDP in published work, please cite the accompanying manuscript:
 

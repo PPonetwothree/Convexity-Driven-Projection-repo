@@ -6,6 +6,7 @@
   published with Sigstore-signed PEP 740 attestations, verifiable on PyPI.
   The publish workflow retries signing up to three times to ride out
   Sigstore outages. No code changes.
+- Aadi Singh is listed as the maintainer (PyPI metadata, licence, docs).
 
 ## 0.1.1 (2026-12-11)
 
