@@ -1056,12 +1056,12 @@ token is stored anywhere).
 1. Make and merge your changes into `main`. The `library` workflow runs the
    tests on Ubuntu and Windows with Python 3.10, 3.12 and 3.13.
 2. Bump the version in `lib/convexdp/__init__.py`, e.g.
-   `__version__ = "0.1.2"`, and merge that too. PyPI never accepts the same
-   version twice.
+   `__version__ = "0.1.2"`, add an entry to `CHANGELOG.md`, and merge that
+   too. PyPI never accepts the same version twice.
 3. On GitHub, open **Releases → Draft a new release**, create the tag
    `v0.1.2` on `main`, and click **Publish release**. (Alternatively: **Actions
    → publish → Run workflow** on `main`.)
-4. Add an entry to `CHANGELOG.md`. The workflow builds the package, runs `twine check`, smoke-tests the wheel
+4. The workflow builds the package, runs `twine check`, smoke-tests the wheel
    and uploads it. Check [pypi.org/project/convexdp](https://pypi.org/project/convexdp/)
    a couple of minutes later.
 
