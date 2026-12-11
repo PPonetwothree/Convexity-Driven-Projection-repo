@@ -246,3 +246,5 @@ pairs, eigengap, status) is printed to the terminal.
 
 * `docs/library.md`: how the method works, every attribute, speed figures.
 * `help(convexdp.CDP)` in Python: the full parameter reference.
+
+`convexdp` is released under the BSD 3-Clause License.
