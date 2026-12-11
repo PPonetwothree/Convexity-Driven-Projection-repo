@@ -97,6 +97,13 @@ def test_tau_auto_selects_a_stable_value(rooms):
     assert subspace_distance(model.components_, fixed.components_) < 1e-6
 
 
+def test_tau_auto_sorts_the_grid(rooms):
+    a = CDP(tau="auto", tau_grid=[0.25, 0.05, 0.1, 0.075, 0.15, 0.2]).fit(rooms)
+    b = CDP(tau="auto", tau_grid=[0.05, 0.075, 0.1, 0.15, 0.2, 0.25]).fit(rooms)
+    assert np.all(np.diff(a.tau_path_["tau"]) > 0)
+    assert a.tau_ == b.tau_
+
+
 def test_tau_validation(rooms):
     with pytest.raises(ValueError):
         CDP(tau="best").fit(rooms)
@@ -381,6 +388,13 @@ def test_cli_new_options(tmp_path, rooms):
     assert convexdp.load(model).tau == "auto"
     with pytest.raises(SystemExit):
         main([str(src), "--tau", "big"])
+    # A single column with gaps keeps one row per line.
+    one = tmp_path / "one.csv"
+    one.write_text("x\n" + "\n".join(["1.0", "", "nan"] + [str(v) for v in rooms[:50, 0]]) + "\n")
+    from convexdp.cli import _read_with_missing
+
+    col = _read_with_missing(str(one), ",", True)
+    assert col.shape == (52, 1) and np.isnan(col[1, 0])
 
 
 @pytest.mark.parametrize(

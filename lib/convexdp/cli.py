@@ -3,13 +3,27 @@
 from __future__ import annotations
 
 import argparse
+import io
 import sys
-from typing import List, Optional
+from typing import Any, List, Optional
 
 import numpy as np
 
 from . import __version__
 from .estimator import CDP
+
+
+def _read_with_missing(src: Any, delim: str, skip_header: bool) -> np.ndarray:
+    """Like ``loadtxt(..., ndmin=2)`` but empty cells and ``nan`` become NaN."""
+    text = src.read() if hasattr(src, "read") else open(src, encoding="utf-8").read()
+    lines = [ln for ln in text.splitlines()[1 if skip_header else 0 :] if ln.strip()]
+    X = np.genfromtxt(io.StringIO("\n".join(lines)), delimiter=delim)
+    if X.ndim == 0:
+        X = X.reshape(1, 1)
+    elif X.ndim == 1:
+        # One row with several columns, or several rows with one column.
+        X = X.reshape(1, -1) if len(lines) == 1 else X.reshape(-1, 1)
+    return X
 
 
 def _tau(text: str) -> object:
@@ -58,7 +72,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.missing == "raise":
             X = np.loadtxt(src, delimiter=delim, skiprows=1 if args.skip_header else 0, ndmin=2)
         else:
-            X = np.atleast_2d(np.genfromtxt(src, delimiter=delim, skip_header=1 if args.skip_header else 0))
+            X = _read_with_missing(src, delim, args.skip_header)
     except (OSError, ValueError) as exc:
         hint = (
             " (use --skip-header if the first line holds column names)"

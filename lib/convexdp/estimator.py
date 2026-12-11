@@ -139,7 +139,7 @@ class CDP(ClassNamePrefixFeaturesOutMixin, TransformerMixin, BaseEstimator):
         training data (also in :meth:`transform`).
     tau_grid : sequence of float or None, default=None
         Candidate ``tau`` values for ``tau="auto"``, interpreted according to
-        ``tau_scale``. ``None`` uses ``DEFAULT_TAU_GRID`` as fractions of the
+        ``tau_scale``. They are sorted (and duplicates dropped) before use. ``None`` uses ``DEFAULT_TAU_GRID`` as fractions of the
         diameter.
     on_unidentified : {"raise", "warn", "nan"}, default="raise"
         What to do when the leading subspace is not uniquely determined (no
@@ -449,6 +449,7 @@ class CDP(ClassNamePrefixFeaturesOutMixin, TransformerMixin, BaseEstimator):
             grid = np.asarray(
                 DEFAULT_TAU_GRID if self.tau_grid is None else self.tau_grid, dtype=float
             ).ravel()
+            grid = np.unique(grid)  # increasing, so "the next value" is the next larger tau
             relative = self.tau_scale == "diameter" or self.tau_grid is None
             taus = grid * self.diameter_ if relative else grid  # type: ignore[operator]
         else:
