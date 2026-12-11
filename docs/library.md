@@ -1,4 +1,4 @@
-# cdp: Convexity-Driven Projection for Python
+# convexdp: Convexity-Driven Projection for Python
 
 **Detour-aware linear dimensionality reduction with a scikit-learn API.**
 
@@ -8,18 +8,17 @@ graph shortest paths and returns the *linear* directions that keep them apart,
 rather than the directions of largest variance (PCA).
 
 ```bash
-pip install convexity-driven-projection        # once published
+pip install convexdp        # once published to PyPI
 pip install "git+https://github.com/PPonetwothree/Convexity-Driven-Projection-repo"
 ```
 
-The distribution is called `convexity-driven-projection`; the import name is
-`cdp`. Requires Python 3.10+, NumPy, SciPy and scikit-learn.
+Both the install name and the import name are `convexdp`. Requires Python 3.10+, NumPy, SciPy and scikit-learn.
 
 ## Quick start
 
 ```python
-from cdp import CDP
-from cdp.datasets import make_two_rooms
+from convexdp import CDP
+from convexdp.datasets import make_two_rooms
 
 X = make_two_rooms(1000, random_state=0)   # 2-D floor plan + 8 noise columns
 model = CDP(n_components=2).fit(X)
@@ -32,7 +31,7 @@ model.eigengap_                  # how well separated the subspace is
 
 `CDP` is a regular scikit-learn transformer, so it works with `Pipeline`,
 `clone`, `GridSearchCV`, `set_output` and friends. A one-line function is also
-available: `cdp.cdp_project(X, n_components=2)`.
+available: `convexdp.cdp_project(X, n_components=2)`.
 
 ## How it works
 
@@ -75,7 +74,7 @@ Fitted attributes: `components_`, `eigenvalues_`, `explained_detour_ratio_`,
 CDP only has something to say if the data contain detours. If no close pair is
 separated by an obstacle (for example on convex, blob-like data), or the top
 eigenvalues tie, the projection is not unique. By default `fit` then raises
-`cdp.UnidentifiedProjectionError`, whose `status` is one of:
+`convexdp.UnidentifiedProjectionError`, whose `status` is one of:
 
 * `"zero_operator"`: no detour pairs were found. Try a larger `tau` or check
   that the data have holes or obstacles at the scale of `tau`.
@@ -86,7 +85,7 @@ eigenvalues tie, the projection is not unique. By default `fit` then raises
 
 Use `on_unidentified="warn"` to keep the arbitrary eigenvectors with a
 warning, or `"nan"` to reproduce the study code's NaN outputs. A disconnected
-neighbourhood graph triggers `cdp.DisconnectedGraphWarning`: pairs in
+neighbourhood graph triggers `convexdp.DisconnectedGraphWarning`: pairs in
 different pieces are ignored, so increase `n_neighbors` if the data should be
 one connected region.
 
@@ -114,23 +113,23 @@ levers.
 
 ## Datasets and diagnostics
 
-`cdp.datasets` provides the six controlled geometries of the study, rescaled to
+`convexdp.datasets` provides the six controlled geometries of the study, rescaled to
 unit diameter and padded with Gaussian noise columns: `make_annulus`,
 `make_u_shape`, `make_two_rooms`, `make_punctured_swiss_roll`, `make_torus`,
 `make_warehouse` (or `make_benchmark(name, ...)`).
 
-`cdp.evaluate_projection(X, Y)` scores any embedding (CDP, PCA, UMAP, ...) by
+`convexdp.evaluate_projection(X, Y)` scores any embedding (CDP, PCA, UMAP, ...) by
 how well it keeps detours: `shortcut_rate`, `detour_error`, `graph_stress` and
-`trustworthiness`. `cdp.subspace_distance(A, B)` compares two sets of
+`trustworthiness`. `convexdp.subspace_distance(A, B)` compares two sets of
 directions.
 
 ## Command line
 
-Installing the package adds a `cdp-project` command:
+Installing the package adds a `convexdp` command:
 
 ```bash
-cdp-project points.csv --skip-header -o projected.csv --components directions.csv
-cdp-project points.tsv -d '\t' -k 3 --geodesic landmark --random-state 0
+convexdp points.csv --skip-header -o projected.csv --components directions.csv
+convexdp points.tsv -d '\t' -k 3 --geodesic landmark --random-state 0
 ```
 
 ## Relation to the paper code

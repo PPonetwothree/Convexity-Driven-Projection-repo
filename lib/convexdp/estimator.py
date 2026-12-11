@@ -91,8 +91,8 @@ class CDP(ClassNamePrefixFeaturesOutMixin, TransformerMixin, BaseEstimator):
     on_unidentified : {"raise", "warn", "nan"}, default="raise"
         What to do when the leading subspace is not uniquely determined (no
         detours, too few non-zero eigenvalues, or a zero eigengap).
-        ``"raise"`` raises :class:`~cdp.UnidentifiedProjectionError`;
-        ``"warn"`` emits :class:`~cdp.UnidentifiedProjectionWarning`
+        ``"raise"`` raises :class:`~convexdp.UnidentifiedProjectionError`;
+        ``"warn"`` emits :class:`~convexdp.UnidentifiedProjectionWarning`
         and keeps the (arbitrary) leading eigenvectors; ``"nan"`` silently
         sets ``components_`` to NaN, as in the paper's study code.
     on_disconnected : {"warn", "raise", "ignore"}, default="warn"
@@ -147,8 +147,8 @@ class CDP(ClassNamePrefixFeaturesOutMixin, TransformerMixin, BaseEstimator):
 
     Examples
     --------
-    >>> from cdp import CDP
-    >>> from cdp.datasets import make_annulus
+    >>> from convexdp import CDP
+    >>> from convexdp.datasets import make_annulus
     >>> X = make_annulus(500, random_state=0)
     >>> Y = CDP(n_components=2).fit_transform(X)
     >>> Y.shape

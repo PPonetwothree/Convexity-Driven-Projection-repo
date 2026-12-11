@@ -1,4 +1,4 @@
-"""Tests for the installable ``cdp`` library (lib/cdp)."""
+"""Tests for the installable ``convexdp`` library (lib/convexdp)."""
 import warnings
 
 import numpy as np
@@ -7,8 +7,8 @@ from sklearn.decomposition import PCA
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-import cdp
-from cdp import (
+import convexdp
+from convexdp import (
     CDP,
     DisconnectedGraphWarning,
     UnidentifiedProjectionError,
@@ -17,7 +17,7 @@ from cdp import (
     evaluate_projection,
     subspace_distance,
 )
-from cdp.datasets import BENCHMARKS, make_annulus, make_benchmark, make_two_rooms
+from convexdp.datasets import BENCHMARKS, make_annulus, make_benchmark, make_two_rooms
 
 
 @pytest.fixture(scope="module")
@@ -222,7 +222,7 @@ def test_metrics(rooms):
 
 
 def test_cli(tmp_path, rooms):
-    from cdp.cli import main
+    from convexdp.cli import main
 
     src = tmp_path / "in.csv"
     np.savetxt(src, rooms, delimiter=",", header="a,b,c,d,e,f,g,h,i,j", comments="")
@@ -235,7 +235,7 @@ def test_cli(tmp_path, rooms):
 
 
 def test_version():
-    assert isinstance(cdp.__version__, str)
+    assert isinstance(convexdp.__version__, str)
 
 
 def test_scikit_learn_estimator_checks():

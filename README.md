@@ -12,18 +12,18 @@ The research studies population subspace recovery, finite-sample stability, comp
 
 ## Use CDP as a Python library
 
-The `cdp` package in `lib/cdp/` is a general-purpose, pip-installable implementation with a scikit-learn API. It is independent of the frozen study code below.
+The `convexdp` package in `lib/convexdp/` is a general-purpose, pip-installable implementation with a scikit-learn API. It is independent of the frozen study code below.
 
 ```bash
 pip install "git+https://github.com/PPonetwothree/Convexity-Driven-Projection-repo"
 ```
 
 ```python
-from cdp import CDP
+from convexdp import CDP
 Y = CDP(n_components=2).fit_transform(X)
 ```
 
-It adds exact and landmark geodesics, truncated-pair and robust reweighting variants, clear errors when the projection is not identified, synthetic datasets, diagnostics and a `cdp-project` command-line tool. See [docs/library.md](docs/library.md) for the full guide.
+It adds exact and landmark geodesics, truncated-pair and robust reweighting variants, clear errors when the projection is not identified, synthetic datasets, diagnostics and a `convexdp` command-line tool. See [docs/library.md](docs/library.md) for the full guide.
 
 ## Installation (Windows CMD)
 
@@ -57,7 +57,7 @@ An optional full quick diagnostic (`python -E -s experiments/run_study.py --mode
 
 ## Repository structure
 
-- `lib/cdp/`: the installable `cdp` library (see `docs/library.md`); packaged by `pyproject.toml`.
+- `lib/convexdp/`: the installable `convexdp` library (see `docs/library.md`); packaged by `pyproject.toml`.
 - `src/cdp/`: shared CDP algorithms, benchmarks, variants, metrics, baselines and statistical routines.
 - `config/`: frozen main-study protocol and constructed-study reporting configuration.
 - `experiments/`: executable pilot, full studies and reporting.

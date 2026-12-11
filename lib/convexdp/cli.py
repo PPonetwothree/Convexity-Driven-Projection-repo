@@ -1,4 +1,4 @@
-"""Command-line interface: ``cdp-project input.csv -o projected.csv``."""
+"""Command-line interface: ``convexdp input.csv -o projected.csv``."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .estimator import CDP
 
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="cdp-project",
+        prog="convexdp",
         description="Project a numeric table with Convexity-Driven Projection (CDP).",
     )
     p.add_argument("input", help="CSV/TSV file of numbers, one row per point ('-' for stdin).")
@@ -56,7 +56,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         Y = model.fit_transform(X)
     except Exception as exc:  # report cleanly on the command line
-        print(f"cdp-project: error: {exc}", file=sys.stderr)
+        print(f"convexdp: error: {exc}", file=sys.stderr)
         return 1
     out = sys.stdout if args.output == "-" else args.output
     header = delim.join(f"cdp{t}" for t in range(Y.shape[1]))

@@ -3,7 +3,7 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "convexity-driven-projection"
+name = "convexdp"
 dynamic = ["version"]
 description = "Convexity-Driven Projection (CDP): detour-aware linear dimensionality reduction with a scikit-learn API."
 readme = "docs/library.md"
@@ -34,7 +34,7 @@ test = ["pytest>=7"]
 dev = ["pytest>=7", "mypy>=1.5", "build"]
 
 [project.scripts]
-cdp-project = "cdp.cli:main"
+convexdp = "convexdp.cli:main"
 
 [project.urls]
 Repository = "https://github.com/PPonetwothree/Convexity-Driven-Projection-repo"
@@ -44,17 +44,17 @@ package-dir = { "" = "lib" }
 
 [tool.setuptools.packages.find]
 where = ["lib"]
-include = ["cdp*"]
+include = ["convexdp*"]
 
 [tool.setuptools.package-data]
-cdp = ["py.typed"]
+convexdp = ["py.typed"]
 
 [tool.setuptools.dynamic]
-version = { attr = "cdp.__version__" }
+version = { attr = "convexdp.__version__" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.mypy]
-files = ["lib/cdp"]
+files = ["lib/convexdp"]
 ignore_missing_imports = true

@@ -1,4 +1,4 @@
-"""Exceptions and warnings raised by :mod:`cdp`."""
+"""Exceptions and warnings raised by :mod:`convexdp`."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ __all__ = [
 
 
 class CDPWarning(UserWarning):
-    """Base class for every warning emitted by :mod:`cdp`."""
+    """Base class for every warning emitted by :mod:`convexdp`."""
 
 
 class DisconnectedGraphWarning(CDPWarning):

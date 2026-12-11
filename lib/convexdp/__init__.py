@@ -1,4 +1,4 @@
-"""cdp: Convexity-Driven Projection (CDP) for Python.
+"""convexdp: Convexity-Driven Projection (CDP) for Python.
 
 CDP is a linear dimensionality-reduction method that keeps the directions in
 which pairs of nearby points are separated by obstacles, holes or walls, i.e.
@@ -7,7 +7,7 @@ through the data.
 
 Quick start::
 
-    from cdp import CDP
+    from convexdp import CDP
     Y = CDP(n_components=2).fit_transform(X)
 """
 
