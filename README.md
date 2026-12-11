@@ -119,3 +119,10 @@ The complete pinned dependency list is in `requirements.txt`. Experimental param
 ## Citation and rights
 
 Suman Sanyal, Adlino Vital Afonso, Soumya Chanda, and Yash Gautam, *Population Subspace Recovery and Controlled Approximation for Convexity-Driven Projection* (manuscript under review, 2026). See `CITATION.cff`.
+
+## Credits and licence
+
+- CDP method and study code: Suman Sanyal, Adlino Vital Afonso, Soumya Chanda and Yash Gautam.
+- `convexdp` library maintainer: Aadi Singh (aadisingh263702@gmail.com).
+
+The `convexdp` library (`lib/convexdp/`) is BSD 3-Clause licensed; the rest of this repository is licensed under the Apache License 2.0. See `LICENSE`, `NOTICE` and `LICENSE_STATUS.md`.

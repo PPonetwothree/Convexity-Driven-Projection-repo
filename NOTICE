@@ -1,0 +1,13 @@
+Convexity-Driven Projection (CDP)
+Copyright 2026 Suman Sanyal, Adlino Vital Afonso, Soumya Chanda and Yash Gautam
+
+This product includes software developed by the authors of
+"Population Subspace Recovery and Controlled Approximation for
+Convexity-Driven Projection".
+
+The convexdp Python library (lib/convexdp/) is maintained by
+Aadi Singh <aadisingh263702@gmail.com>, Copyright 2026 Aadi Singh,
+and is distributed under the BSD 3-Clause License (lib/convexdp/LICENSE).
+
+Except for lib/convexdp/, this repository is licensed under the
+Apache License, Version 2.0 (see LICENSE).

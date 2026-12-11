@@ -1,6 +1,6 @@
 # convexdp usage manual
 
-**convexdp 0.1.1** · Python 3.10+ · BSD 3-Clause License ·
+**convexdp 0.1.2** · Python 3.10+ · BSD 3-Clause License ·
 [PyPI](https://pypi.org/project/convexdp/) ·
 [Source](https://github.com/PPonetwothree/Convexity-Driven-Projection-repo)
 
@@ -83,15 +83,15 @@ Windows, macOS and Linux.
 ### 2.2 Check the installation
 
 ```bash
-python -c "import convexdp; print(convexdp.__version__)"   # 0.1.1
-convexdp --version                                          # convexdp 0.1.1
+python -c "import convexdp; print(convexdp.__version__)"   # 0.1.2
+convexdp --version                                          # convexdp 0.1.2
 ```
 
 ### 2.3 Upgrade, pin or uninstall
 
 ```bash
 pip install --upgrade convexdp     # latest version
-pip install "convexdp==0.1.1"      # exact version
+pip install "convexdp==0.1.2"      # exact version
 pip uninstall convexdp
 ```
 
@@ -1056,10 +1056,10 @@ token is stored anywhere).
 1. Make and merge your changes into `main`. The `library` workflow runs the
    tests on Ubuntu and Windows with Python 3.10, 3.12 and 3.13.
 2. Bump the version in `lib/convexdp/__init__.py`, e.g.
-   `__version__ = "0.1.2"`, add an entry to `CHANGELOG.md`, and merge that
+   `__version__ = "0.1.3"`, add an entry to `CHANGELOG.md`, and merge that
    too. PyPI never accepts the same version twice.
 3. On GitHub, open **Releases → Draft a new release**, create the tag
-   `v0.1.2` on `main`, and click **Publish release**. (Alternatively: **Actions
+   `v0.1.3` on `main`, and click **Publish release**. (Alternatively: **Actions
    → publish → Run workflow** on `main`.)
 4. The workflow builds the package, runs `twine check`, smoke-tests the wheel
    and uploads it. Check [pypi.org/project/convexdp](https://pypi.org/project/convexdp/)
@@ -1070,9 +1070,14 @@ One-time setup (already done for this repository): on pypi.org, the
 repository `Convexity-Driven-Projection-repo`, workflow `publish.yml` and
 environment `pypi`.
 
-Sigstore attestations are turned off in the workflow because an outage of
-Sigstore's Rekor service blocked the first upload. They can be turned back on
-by removing `attestations: false`.
+**Provenance.** Every release is published with PEP 740 attestations signed by
+Sigstore, so anyone can verify that the files on PyPI were built by this
+repository's workflow (PyPI shows this under "Provenance" on each file's
+page). Signing depends on Sigstore's Rekor service; the workflow retries up to
+three times (waiting 2 and then 5 minutes) to ride out short outages, and a
+failed attempt uploads nothing. If Sigstore is down for longer, either re-run
+the failed job later or, as a last resort, use **Actions → publish → Run
+workflow** with "provenance" unticked to publish without attestations.
 
 Build and check locally:
 
@@ -1088,9 +1093,14 @@ python -m twine check --strict dist/*
 
 `convexdp` is released under the **BSD 3-Clause License**
 (`lib/convexdp/LICENSE`, included in every installed copy). Copyright (c) 2026
-Suman Sanyal, Adlino Vital Afonso, Soumya Chanda and Yash Gautam. The licence
-covers the `convexdp` library only; see `LICENSE_STATUS.md` for the rest of
-the repository.
+Suman Sanyal, Adlino Vital Afonso, Soumya Chanda and Yash Gautam, and Aadi
+Singh.
+
+**Maintainer:** Aadi Singh (aadisingh263702@gmail.com). Please report bugs and
+questions as [GitHub issues](https://github.com/PPonetwothree/Convexity-Driven-Projection-repo/issues).
+
+The rest of the repository (the paper's study code) is licensed under the
+Apache License 2.0; see `LICENSE`, `NOTICE` and `LICENSE_STATUS.md`.
 
 If you use CDP in published work, please cite the accompanying manuscript:
 

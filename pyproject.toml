@@ -16,6 +16,9 @@ authors = [
   { name = "Soumya Chanda" },
   { name = "Yash Gautam" },
 ]
+maintainers = [
+  { name = "Aadi Singh", email = "aadisingh263702@gmail.com" },
+]
 keywords = ["dimensionality reduction", "projection", "geodesic distance", "manifold learning", "scikit-learn"]
 classifiers = [
   "Development Status :: 4 - Beta",

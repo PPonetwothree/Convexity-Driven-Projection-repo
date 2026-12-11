@@ -11,6 +11,11 @@ authors:
     given-names: Soumya
   - family-names: Gautam
     given-names: Yash
+license: Apache-2.0
+contact:
+  - family-names: Singh
+    given-names: Aadi
+    email: aadisingh263702@gmail.com
 version: "2026.11.09"
 date-released: "2026-11-09"
 abstract: "Source code, frozen protocols, and experiment scripts for the CDP statistical recovery study."

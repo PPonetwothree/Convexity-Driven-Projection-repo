@@ -1,7 +1,12 @@
 # License status
 
-**The `convexdp` library in `lib/convexdp/` is released under the BSD 3-Clause License** (see `lib/convexdp/LICENSE`). The statement below applies to the rest of the repository.
+This repository uses two licences:
 
-No license grant for the authors’ code, data or manuscript was present in the supplied release. This repository reorganization does not add one. Copyright and other rights remain with their respective holders. Public availability alone does not grant permission to redistribute or modify these materials.
+| Part | Licence | File |
+|---|---|---|
+| `convexdp` Python library (`lib/convexdp/`), as published on PyPI | BSD 3-Clause | `lib/convexdp/LICENSE` |
+| Everything else (paper study code in `src/`, `experiments/`, `config/`, `tests/`, documentation) | Apache License 2.0 | `LICENSE`, `NOTICE` |
 
-The authors should select the intended license before presenting this repository as open-source software. Manuscript rights may be addressed separately. No publication acceptance or publisher license is asserted here. Third-party Python dependencies remain subject to their respective licenses. The manuscript template and archival release assets are not included here.
+Copyright holders: Suman Sanyal, Adlino Vital Afonso, Soumya Chanda and Yash Gautam (the CDP study and its code), and Aadi Singh (maintainer of the `convexdp` library). See `NOTICE`.
+
+The manuscript itself is not covered by either licence; its rights are addressed separately. Third-party Python dependencies remain subject to their own licences.
