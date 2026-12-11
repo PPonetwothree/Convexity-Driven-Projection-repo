@@ -23,12 +23,12 @@ def subspace_distance(A: ArrayLike, B: ArrayLike) -> float:
     subspace and 1 when some direction of one is orthogonal to the other.
     Signs and rotations within the subspace are ignored.
     """
-    A = np.atleast_2d(np.asarray(A, dtype=float))
-    B = np.atleast_2d(np.asarray(B, dtype=float))
-    if A.shape != B.shape:
-        raise ValueError(f"Shapes differ: {A.shape} vs {B.shape}.")
-    Qa = np.linalg.qr(A.T)[0]
-    Qb = np.linalg.qr(B.T)[0]
+    a: np.ndarray = np.atleast_2d(np.asarray(A, dtype=float))
+    b: np.ndarray = np.atleast_2d(np.asarray(B, dtype=float))
+    if a.shape != b.shape:
+        raise ValueError(f"Shapes differ: {a.shape} vs {b.shape}.")
+    Qa = np.linalg.qr(a.T)[0]
+    Qb = np.linalg.qr(b.T)[0]
     s = np.linalg.svd(Qa.T @ Qb, compute_uv=False)
     return float(np.sqrt(max(0.0, 1.0 - np.clip(s.min(), 0.0, 1.0) ** 2)))
 

@@ -13,7 +13,7 @@ pip install "git+https://github.com/PPonetwothree/Convexity-Driven-Projection-re
 ```
 
 The distribution is called `convexity-driven-projection`; the import name is
-`cdp`. Requires Python 3.9+, NumPy, SciPy and scikit-learn.
+`cdp`. Requires Python 3.10+, NumPy, SciPy and scikit-learn.
 
 ## Quick start
 

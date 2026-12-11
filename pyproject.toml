@@ -7,7 +7,7 @@ name = "convexity-driven-projection"
 dynamic = ["version"]
 description = "Convexity-Driven Projection (CDP): detour-aware linear dimensionality reduction with a scikit-learn API."
 readme = "docs/library.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [
   { name = "Suman Sanyal" },
   { name = "Adlino Vital Afonso" },
