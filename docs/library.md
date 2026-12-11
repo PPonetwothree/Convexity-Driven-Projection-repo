@@ -51,24 +51,61 @@ available: `convexdp.cdp_project(X, n_components=2)`.
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `n_components` | 2 | Number of directions to keep. |
+| `n_components` | 2 | Number of directions to keep, or a float in (0, 1): the share of detour signal to keep. |
 | `n_neighbors` | 15 | Neighbours per point in the graph. |
-| `tau` | 0.1 | "Close" threshold for candidate pairs. |
+| `tau` | 0.1 | "Close" threshold for candidate pairs, or `"auto"` to pick it from `tau_grid`. |
 | `tau_scale` | `"diameter"` | `"diameter"`: `tau` is a fraction of the data diameter (scale invariant). `"absolute"`: `tau` is in data units. |
 | `geodesic` | `"exact"` | `"exact"` Dijkstra, or `"landmark"` (approximate, much faster on large data). |
 | `n_landmarks` | 100 | Landmarks for `geodesic="landmark"`. |
 | `truncation_quantile` | `None` | Drop detour pairs whose graph distance is above this quantile (paper: 0.5). |
 | `reliability` | `None` | Robust reweighting: `"density"`, `"mutual"` or a per-sample score array in [0, 1]. |
+| `standardize` | `False` | Divide each column by its standard deviation (for columns in different units). |
+| `missing` | `"raise"` | `"mean"` or `"median"` fill NaN values with the training column statistic. |
+| `tau_grid` | `None` | Candidates for `tau="auto"` (default: 0.025 to 0.25 of the diameter). |
 | `on_unidentified` | `"raise"` | `"raise"`, `"warn"` or `"nan"` when the subspace is not unique. |
 | `on_disconnected` | `"warn"` | `"warn"`, `"raise"` or `"ignore"` for a disconnected graph. |
 | `store_pairs` | `False` | Keep the candidate pairs in `pairs_` for inspection. |
 | `random_state` | `None` | Seeds landmark selection. |
-| `n_jobs` | `None` | Parallel jobs for neighbour searches. |
+| `n_jobs` | `None` | Parallel jobs for neighbour searches and shortest paths. |
 
 Fitted attributes: `components_`, `eigenvalues_`, `explained_detour_ratio_`,
 `all_eigenvalues_`, `detour_operator_`, `eigengap_`, `identification_`,
 `tau_`, `diameter_`, `mean_`, `n_candidate_pairs_`, `n_detour_pairs_`,
-`n_graph_components_`, `graph_`, `landmarks_`, `rho_cutoff_`, `pairs_`.
+`n_graph_components_`, `graph_`, `landmarks_`, `rho_cutoff_`, `pairs_`,
+`n_components_`, `tau_path_`, `scale_`, `fill_values_`, and the properties
+`feature_importances_` and `loadings_`.
+
+## Analysis toolkit (new in 0.2)
+
+```python
+import convexdp
+from convexdp import plotting                      # pip install "convexdp[plot]"
+
+model = convexdp.CDP(tau="auto").fit(X)            # picks the smallest stable tau
+model.feature_importances_                         # which columns drive the axes
+plotting.plot_projection(model, X, show_detours=True)
+plotting.plot_scree(model)
+
+convexdp.compare_methods(X, ["cdp", "pca", "umap", "tsne"])   # same scores for each
+convexdp.tau_sweep(X).to_frame()                   # how the answer changes with tau
+convexdp.bootstrap_stability(X, n_resamples=20)    # how much the axes move on subsamples
+GridSearchCV(convexdp.CDP(), {"tau": [0.05, 0.1, 0.2]})       # CDP.score = -detour error
+
+model.save("model.joblib"); convexdp.load("model.joblib")
+```
+
+| Class | What it adds |
+|---|---|
+| `MiniBatchCDP` | Fits in batches and supports `partial_fit` for streams; memory depends on the batch size only. |
+| `KernelCDP` | Non-linear projection: the detour operator in a Nystroem kernel feature space. |
+| `SparseCDP` | Directions with at most `n_nonzero` non-zero loadings each. |
+| `SupervisedCDP` | Uses class labels: edges across classes are longer, so class boundaries act as walls. |
+| `DetourOutlierDetector` | Outlier and novelty scores: points whose neighbours detour around each other, or that sit far from the data. |
+
+Extras: `convexdp[plot]` (matplotlib), `convexdp[pandas]`, `convexdp[umap]`,
+`convexdp[all]`. See the
+[usage manual](https://github.com/PPonetwothree/Convexity-Driven-Projection-repo/blob/main/docs/usage.md),
+sections 13 to 17, for details and limits.
 
 ## When CDP cannot answer
 
@@ -90,9 +127,9 @@ neighbourhood graph triggers `convexdp.DisconnectedGraphWarning`: pairs in
 different pieces are ignored, so increase `n_neighbors` if the data should be
 one connected region.
 
-Standardising every feature (for example with `StandardScaler`) inflates
-pure-noise columns and can hide the obstacles; prefer scaling that keeps the
-geometry, or no scaling at all.
+Standardising every feature (`standardize=True` or `StandardScaler`) inflates
+pure-noise columns and can hide the obstacles; use it only when columns have
+different units and carry signal.
 
 ## Large data sets
 
@@ -108,7 +145,10 @@ on the two-room layout (10 features, one CPU):
 | 20,000 | 130 s | 21 s |
 
 The landmark subspace agreed with the exact one to a sin-theta distance of
-about 0.002 in these runs. Fewer neighbours (`n_neighbors=9`, the paper's
+about 0.002 in these runs. `n_jobs=-1` runs the exact shortest paths in
+parallel processes (about 2.4 times faster on 4 cores), and `MiniBatchCDP`
+handles data too large for one graph (20,000 points in 6 s). There is no GPU
+support: the shortest paths dominate and have no pip-installable GPU version. Fewer neighbours (`n_neighbors=9`, the paper's
 sparse-graph variant) and `truncation_quantile` are the other accuracy/speed
 levers.
 
