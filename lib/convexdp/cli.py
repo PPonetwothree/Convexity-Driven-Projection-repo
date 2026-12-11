@@ -12,6 +12,15 @@ from . import __version__
 from .estimator import CDP
 
 
+def _tau(text: str) -> object:
+    if text == "auto":
+        return "auto"
+    try:
+        return float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected a number or 'auto', got {text!r}") from None
+
+
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="convexdp",
@@ -21,17 +30,22 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("-o", "--output", default="-", help="Where to write the projection (default: stdout).")
     p.add_argument("-k", "--n-components", type=int, default=2)
     p.add_argument("--n-neighbors", type=int, default=15)
-    p.add_argument("--tau", type=float, default=0.1)
+    p.add_argument("--tau", type=_tau, default=0.1, help="Closeness threshold, or 'auto' to pick it from a grid (default 0.1).")
     p.add_argument("--tau-scale", choices=["diameter", "absolute"], default="diameter")
     p.add_argument("--geodesic", choices=["exact", "landmark"], default="exact")
     p.add_argument("--n-landmarks", type=int, default=100)
     p.add_argument("--truncation-quantile", type=float, default=None)
     p.add_argument("--reliability", choices=["density", "mutual"], default=None)
+    p.add_argument("--standardize", action="store_true", help="Divide each column by its standard deviation first.")
+    p.add_argument("--missing", choices=["raise", "mean", "median"], default="raise",
+                   help="How to fill empty or NaN cells (default: refuse them).")
+    p.add_argument("--n-jobs", type=int, default=None, help="Worker processes for neighbour searches and shortest paths.")
     p.add_argument("--on-unidentified", choices=["raise", "warn", "nan"], default="raise")
     p.add_argument("--random-state", type=int, default=None)
     p.add_argument("-d", "--delimiter", default=",", help="Column separator (default ','; use '\\t' for TSV).")
     p.add_argument("--skip-header", action="store_true", help="Ignore the first line of the input.")
     p.add_argument("--components", metavar="FILE", help="Also save the projection directions to FILE.")
+    p.add_argument("--save-model", metavar="FILE", help="Also save the fitted model (load with convexdp.load).")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return p
 
@@ -41,7 +55,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     delim = "\t" if args.delimiter in ("\\t", "tab") else args.delimiter
     src = sys.stdin if args.input == "-" else args.input
     try:
-        X = np.loadtxt(src, delimiter=delim, skiprows=1 if args.skip_header else 0, ndmin=2)
+        if args.missing == "raise":
+            X = np.loadtxt(src, delimiter=delim, skiprows=1 if args.skip_header else 0, ndmin=2)
+        else:
+            X = np.atleast_2d(np.genfromtxt(src, delimiter=delim, skip_header=1 if args.skip_header else 0))
     except (OSError, ValueError) as exc:
         hint = (
             " (use --skip-header if the first line holds column names)"
@@ -59,6 +76,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         n_landmarks=args.n_landmarks,
         truncation_quantile=args.truncation_quantile,
         reliability=args.reliability,
+        standardize=args.standardize,
+        missing=args.missing,
+        n_jobs=args.n_jobs,
         on_unidentified=args.on_unidentified,
         random_state=args.random_state,
     )
@@ -72,8 +92,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     np.savetxt(out, Y, delimiter=delim, header=header, comments="")
     if args.components:
         np.savetxt(args.components, model.components_, delimiter=delim)
+    if args.save_model:
+        model.save(args.save_model)
     print(
-        f"CDP: {model.n_detour_pairs_} detour pairs, eigengap {model.eigengap_:.3g}, "
+        f"CDP: tau {model.tau_:.4g}, {model.n_detour_pairs_} detour pairs, eigengap {model.eigengap_:.3g}, "
         f"status {model.identification_}",
         file=sys.stderr,
     )
