@@ -21,7 +21,7 @@ from .exceptions import (
 )
 from .metrics import evaluate_projection, subspace_distance
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "CDP",
