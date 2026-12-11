@@ -37,8 +37,85 @@ jobs:
           name: dist
           path: dist/
 
+  # Provenance: PEP 740 attestations signed with Sigstore. Signing needs
+  # Sigstore's Rekor log, which had an outage on our first release, so up to
+  # three attempts are made, each in its own job (pypi-publish supports only
+  # one invocation per job). Signing happens before upload, so a failed
+  # attempt uploads nothing; retries also use skip-existing.
   publish:
     needs: build
+    if: github.event_name == 'release' || inputs.provenance
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/convexdp/
+    permissions:
+      id-token: write
+    outputs:
+      outcome: ${{ steps.upload.outcome }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish with provenance (attempt 1)
+        id: upload
+        continue-on-error: true
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+
+  publish-retry:
+    needs: publish
+    if: needs.publish.outputs.outcome == 'failure'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/convexdp/
+    permissions:
+      id-token: write
+    outputs:
+      outcome: ${{ steps.upload.outcome }}
+    steps:
+      - run: sleep 120
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish with provenance (attempt 2)
+        id: upload
+        continue-on-error: true
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+          skip-existing: true
+
+  publish-final:
+    needs: publish-retry
+    if: needs.publish-retry.outputs.outcome == 'failure'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/convexdp/
+    permissions:
+      id-token: write
+    steps:
+      - run: sleep 300
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish with provenance (attempt 3, fails the run if signing still fails)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+          skip-existing: true
+
+  # Manual escape hatch: Actions > publish > Run workflow, untick
+  # "provenance". Publishes without attestations.
+  publish-unattested:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && !inputs.provenance
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -50,41 +127,6 @@ jobs:
         with:
           name: dist
           path: dist/
-      # Provenance: PEP 740 attestations signed with Sigstore. Signing needs
-      # Sigstore's Rekor log, which had a 502 outage on our first release, so
-      # try up to three times. Nothing reaches PyPI until signing succeeds, so
-      # a failed attempt uploads nothing and retrying is safe.
-      - name: Publish with provenance (attempt 1)
-        id: try1
-        if: github.event_name == 'release' || inputs.provenance
-        continue-on-error: true
-        uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          attestations: true
-      - name: Wait before retrying
-        if: steps.try1.outcome == 'failure'
-        run: sleep 120
-      - name: Publish with provenance (attempt 2)
-        id: try2
-        if: steps.try1.outcome == 'failure'
-        continue-on-error: true
-        uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          attestations: true
-          skip-existing: true
-      - name: Wait before retrying
-        if: steps.try2.outcome == 'failure'
-        run: sleep 300
-      - name: Publish with provenance (attempt 3)
-        if: steps.try2.outcome == 'failure'
-        uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          attestations: true
-          skip-existing: true
-      # Manual escape hatch: Actions > publish > Run workflow, untick
-      # "provenance". Publishes without attestations.
-      - name: Publish without provenance
-        if: github.event_name == 'workflow_dispatch' && !inputs.provenance
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           attestations: false
